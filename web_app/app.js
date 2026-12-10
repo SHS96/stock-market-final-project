@@ -82,24 +82,9 @@ const stockMeta = {
 // 2. CHART DATA
 // ==========================================
 
-const chartHistoricalData = {
-  "1D": {
-    labels: ["09:30", "11:00", "12:30", "14:00", "Close"],
-    values: [905.0, 908.5, 910.1, 907.3, 912.4],
-  },
-  "1M": {
-    labels: ["Week 1", "Week 2", "Week 3", "Week 4", "Today"],
-    values: [865.2, 880.3, 875.0, 890.1, 912.4],
-  },
-  "3M": {
-    labels: ["Month 1", "Month 2", "Month 3", "Month 4", "Today"],
-    values: [820.0, 845.0, 860.0, 850.0, 912.4],
-  },
-  "1Y": {
-    labels: ["Jul", "Sep", "Nov", "Feb", "Today"],
-    values: [710.0, 780.0, 830.0, 880.0, 912.4],
-  },
-};
+// CHANGE 1 (fix/chart-range-conflict): Removed the hard-coded `chartHistoricalData`
+// object (fake prices around $900). It overwrote the real chart data on the
+// stock detail page. Chart data now comes only from stock-detail.html.
 
 // ==========================================
 // 3. HELPERS
@@ -336,31 +321,10 @@ function initLiveDataButtons() {
   });
 }
 
-function initChartTimeRangeButtons() {
-  const timeFrames = ["1D", "1M", "3M", "1Y"];
-
-  timeFrames.forEach((frame) => {
-    const button = document.getElementById(`btn-${frame}`);
-
-    if (!button) return;
-
-    button.addEventListener("click", () => {
-      timeFrames.forEach((item) => {
-        document.getElementById(`btn-${item}`)?.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-      const selectedData = chartHistoricalData[frame];
-
-      if (window.myStockChart && selectedData) {
-        window.myStockChart.data.labels = selectedData.labels;
-        window.myStockChart.data.datasets[0].data = selectedData.values;
-        window.myStockChart.update();
-      }
-    });
-  });
-}
+// CHANGE 2 (fix/chart-range-conflict): Removed `initChartTimeRangeButtons()`.
+// It added a second click handler to the 1D/1M/3M/1Y buttons that replaced the
+// chart with the deleted hard-coded data. stock-detail.html already handles
+// these buttons itself (chart, history table and active button).
 
 // ==========================================
 // 6. START
@@ -378,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setApiStatus("Demo data is currently displayed.", "secondary");
   }
 
-  initChartTimeRangeButtons();
+  // CHANGE 3 (fix/chart-range-conflict): Removed the call to initChartTimeRangeButtons().
 });
 
 
