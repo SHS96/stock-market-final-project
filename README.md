@@ -89,10 +89,10 @@ UI mockups for all core screens (Home, Market/News, Stock Details, Portfolio, Si
 
 | Name | Matriculation No. | Contribution |
 |---|---|---|
-| Haisheng Sun | 33016756 | Flutter Development & Web Integration |
-| Xiaowei Li | 31703926 | Figma Design & UI Assets |
-| Kritika Chaudhary | 29418304 | Responsive Web Layout & Testing |
-| Basir Ahmad Mehrzad | 74089841 | API, Search, Currency & Chart Functions |
+| Haisheng Sun | 3******** | Flutter Development & Web Integration |
+| Xiaowei Li | 3********| Figma Design & UI Assets |
+| Kritika Chaudhary | 2******** | Responsive Web Layout & Testing |
+| Basir Ahmad Mehrzad | 7******** | API, Search, Currency & Chart Functions |
 
 ## Notes
 
